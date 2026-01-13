@@ -228,24 +228,45 @@ python scripts/run_evaluation.py --dataset triage_eval --verbose
 
 ## 📸 Screenshots
 
-<table>
-  <tr>
-    <td><img src="docs/images/ui/input-form.png" width="400"/></td>
-    <td><img src="docs/images/ui/test-example.png" width="400"/></td>
-  </tr>
-  <tr>
-    <td align="center"><b>LangGraph Studio Input Form</b></td>
-    <td align="center"><b>Test Configuration Example</b></td>
-  </tr>
-  <tr>
-    <td><img src="docs/images/monitoring/langsmith-tracing.png" width="400"/></td>
-    <td><img src="docs/images/architecture/langgraph-studio-graph.png" width="400"/></td>
-  </tr>
-  <tr>
-    <td align="center"><b>LangSmith Monitoring Dashboard</b></td>
-    <td align="center"><b>Agent Graph Visualization</b></td>
-  </tr>
-</table>
+### LangGraph Studio Input Configuration
+![LangGraph Studio Input Form](docs/images/ui/input-form.png)
+
+**Shows**: All required state fields (Messages, Triage Decision, Pending Tool Call, Human Feedback, Memory Namespace, User Preferences). Use this interface to test the agent interactively in LangGraph Studio.
+
+---
+
+### Test Configuration Example
+![Test Configuration](docs/images/ui/test-example.png)
+
+**Example Test**: "URGENT: Production database is down! All services affected."
+- Memory namespace: `user:demo`
+- Demonstrates urgent incident classification
+- Shows how to configure a test run
+
+---
+
+### LangSmith Monitoring Dashboard
+![LangSmith Tracing](docs/images/monitoring/langsmith-tracing.png)
+
+**Production Monitoring**: Track performance, token usage, and costs with LangSmith integration.
+
+**Key Metrics**:
+- Run Count: 24 test executions
+- Total Tokens: 10,884
+- Cost: $0.00 (HuggingFace free tier)
+- Median Tokens: 287
+- P50 Latency: 0.109s
+
+---
+
+### Agent Graph Architecture
+![Agent Graph](docs/images/architecture/langgraph-studio-graph.png)
+
+**Complete Workflow**: Shows the full LangGraph agent with HITL interrupt points.
+- Entry: start → load_memory → triage_message
+- 4 interrupt nodes: notify_interrupt, draft_response, schedule_interrupt, clarify_interrupt
+- HITL checkpoint: handle_feedback (human approval required)
+- Completion: update_memory → done
 
 ## Documentation
 
