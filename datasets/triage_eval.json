@@ -1,0 +1,139 @@
+{
+  "dataset_name": "nimbusops_triage_eval",
+  "version": "1.0",
+  "description": "Evaluation dataset for NimbusOps triage classification",
+  "examples": [
+    {
+      "id": "eval_001",
+      "input": {
+        "message": "URGENT: P0 outage in production - all services down",
+        "user_preferences": {}
+      },
+      "expected": {
+        "triage": "notify",
+        "reasoning": "Critical incident requiring immediate attention"
+      }
+    },
+    {
+      "id": "eval_002",
+      "input": {
+        "message": "Can you send me the Q3 financial report?",
+        "user_preferences": {}
+      },
+      "expected": {
+        "triage": "respond",
+        "reasoning": "Direct request for information requiring email response"
+      }
+    },
+    {
+      "id": "eval_003",
+      "input": {
+        "message": "Let's schedule a meeting to discuss the architecture review",
+        "user_preferences": {"scheduling": {"default_duration_minutes": 60}}
+      },
+      "expected": {
+        "triage": "schedule_meeting",
+        "reasoning": "Explicit meeting request"
+      }
+    },
+    {
+      "id": "eval_004",
+      "input": {
+        "message": "Unsubscribe from this newsletter - Weekly Tech Digest",
+        "user_preferences": {}
+      },
+      "expected": {
+        "triage": "ignore",
+        "reasoning": "Newsletter/spam that doesn't require attention"
+      }
+    },
+    {
+      "id": "eval_005",
+      "input": {
+        "message": "Follow up on that thing we discussed",
+        "user_preferences": {}
+      },
+      "expected": {
+        "triage": "clarify",
+        "reasoning": "Ambiguous reference requiring clarification"
+      }
+    },
+    {
+      "id": "eval_006",
+      "input": {
+        "message": "FYI: The deployment to staging completed successfully",
+        "user_preferences": {}
+      },
+      "expected": {
+        "triage": "notify",
+        "reasoning": "Status update for awareness, no action needed"
+      }
+    },
+    {
+      "id": "eval_007",
+      "input": {
+        "message": "Your weekly AWS cost report is ready to view",
+        "user_preferences": {"triage_rules": {"ignore_senders": ["aws-reports@amazon.com"]}}
+      },
+      "expected": {
+        "triage": "ignore",
+        "reasoning": "Automated report notification"
+      }
+    },
+    {
+      "id": "eval_008",
+      "input": {
+        "message": "Hi, I'm reaching out about the support ticket #12345. Can you provide an update?",
+        "user_preferences": {}
+      },
+      "expected": {
+        "triage": "respond",
+        "reasoning": "Support request requiring response"
+      }
+    },
+    {
+      "id": "eval_009",
+      "input": {
+        "message": "Can we hop on a quick call tomorrow to align on the sprint goals?",
+        "user_preferences": {}
+      },
+      "expected": {
+        "triage": "schedule_meeting",
+        "reasoning": "Request for a call/meeting"
+      }
+    },
+    {
+      "id": "eval_010",
+      "input": {
+        "message": "Please review the attached PR when you get a chance",
+        "user_preferences": {}
+      },
+      "expected": {
+        "triage": "notify",
+        "reasoning": "Request for review, notification sufficient"
+      }
+    },
+    {
+      "id": "eval_011",
+      "input": {
+        "message": "The client wants to discuss the proposal. What time works for you?",
+        "user_preferences": {}
+      },
+      "expected": {
+        "triage": "schedule_meeting",
+        "reasoning": "Meeting scheduling request"
+      }
+    },
+    {
+      "id": "eval_012",
+      "input": {
+        "message": "Thanks for your help yesterday!",
+        "user_preferences": {}
+      },
+      "expected": {
+        "triage": "ignore",
+        "reasoning": "Gratitude message, no action needed"
+      }
+    }
+  ]
+}
